@@ -22,11 +22,11 @@ class Celula(models.Model):
         self.lider = lider
         self.save()
 
-    def deletar(self):
+    def deletarCelula(self):
         self.delete()
         return True
 
-    def adicionar(self):
+    def adicionarCelula(self):
         self.save()
         return True
 

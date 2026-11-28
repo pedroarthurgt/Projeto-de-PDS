@@ -1,0 +1,61 @@
+{%extends base.html%}
+
+<head>
+    <title>Cadastro de pessoa</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+    <h1 class="h1-cadastro-membro">Cadastro de pessoas</h1>
+    <form class="form-cadastro">
+        <div class="inputs-cadastro">
+            <div class="input">
+                <label for="nome">Nome</label>
+                <input type="text" id="usuario" placeholder="Nome completo" required name="nome">
+            </div>
+            <div class="input">
+                <label for="contato">Telefone</label>
+                <input type="tel" id="contato" placeholder="(00) 00000-0000" required name="contato">
+            </div>
+            <div class="input">
+                <label for="data-nascimento">Nascimento</label>
+                <input type="date" id="data-nascimento" required name="dataNascimento">
+            </div>
+            <div class="input">
+                <label for="data-novonasc">Conversão</label>
+                <input type="date" id="data-novonasc" required name="conversao">
+            </div>
+            <div class="input">
+                <label for="dataCelula">Endereço</label>
+                <input type="text" id="Endereço" placeholder="Digite o endereço (opcional)" name="endereco">
+            </div>
+            <div class="input">
+                <label for="batismo">Batismo</label>
+                <select id="batismo" required name="batismo">
+                    <option value="batismo">Sim</option>
+                    <option value="batismo">Não</option>
+                </select>
+            </div>
+            <div class="input">
+                <label for="celula">Célula</label>
+                <select id="celula" required name="celula">
+                    <option value="celula">Célula x</option>
+                </select>
+            </div>
+            <div class="input">
+                <label for="congregacao">Congregação</label>
+                <select id="congregacao" required name="congregacao">
+                    <option value="congregacao">congregacao x</option>
+                </select>
+            </div>
+            <div class="input">
+                <label for="dataCelula">Data Célula</label>
+                <input type="text" id="dataCelula" required name="dataCelula">
+            </div>
+            <div class="submit">
+                 <input type="submit" id="submit" value="Cadastrar Membro" >
+            </div>
+        </div>
+    </form>
+</body>
+</html>

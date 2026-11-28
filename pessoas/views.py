@@ -14,7 +14,7 @@ def login_view(request):
             login(request, usuario)
             return redirect('dashboard')
 
-    return render(request, 'usuarios/login.html')
+    return render(request, 'pessoas/login.html')
 
 def removerMembro(request):
     if request.method == 'POST':
@@ -53,17 +53,19 @@ def removerAdmnistrador(request):
         
 
 def dashboard(request):
-    return render(request, 'usuarios/dashboard.html')
-def cadastroMembro(request):
+    return render(request, 'pessoas/dashboard.html')
+def cadastroPessoa(request):
     if request.method == 'POST':
         nome=request.POST.get("nome")
         dataNascimento=request.POST.get("dataNascimento")
         batizado = request.POST.get("batizado")
+        conversao = request.POST.get("conversao")
         congregacao = request.POST.get("congregacao")
         celula = request.POST.get("celula")
         dataCelula=request.POST.get("dataCelula")
-        frequencia=request.POST.get("frequencia")
-        membro = Membro.criar(nome, dataNascimento, batizado, congregacao, celula, dataCelula, frequencia)
+        endereco = request.POST.get("endereco")
+        frequencia=0
+        membro = Membro.criar(nome, dataNascimento, batizado, congregacao, celula, dataCelula, frequencia, conversao, endereco)
         membro.adicionarMembro()
         
-    return render(request, 'usuarios/cadastroMembro.html')
+    return render(request, 'pessoas/cadastroPessoa.html')
