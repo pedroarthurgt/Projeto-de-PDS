@@ -2,17 +2,25 @@ from django.shortcuts import render
 from .models import Celula
 
 # Create your views here.
-def multiplicarCelula(self):
-    celula = Celula(self.nome, self.numero+1, self.lider)
-    celula.save()
-    return celula
-
 def cadastroCelula(request):
+    from pessoas.models import Lider
+    
+    celulas = Celula.objects.all()
+    lideres = Lider.objects.all()
+
     if request.method == 'POST':
-        nome=request.POST.get("nome")
-        celula = request.POST.get("celula")
-        endereco = request.POST.get("endereco")
-        celula = Celula.criar(nome, celula, endereco)
-        celula.adicionarCelula()
-        
-    return render(request, 'celulas/cadastroCelula.html')
+        if request.POST.get("novaCelula") == True:
+            nome=request.POST.get("nome")
+            endereco=request.POST.get("endereco")
+            liderId=request.POST.get("lider")
+            novaCelula=Celula(nome, 1, liderId, endereco)
+        else:
+            celulaId=request.POST.get("celula")
+            liderId=request.POST.get("lider")
+            endereco=request.POST.get("endereco")
+            celulaUltima = Celula.objects.filter(id__icontains=celulaId).first()
+            liderId = lideres.filter(nomeUsuario__icontains=liderId).first().id
+            novaCelula=Celula(celulaUltima.nome, celulaUltima.numero+1, liderId, endereco)
+            novaCelula.adicionarCelula()
+
+    return render(request, 'celulas/cadastroCelula.html', {"celulas" : celulas, "lideres" : lideres})

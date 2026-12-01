@@ -1,32 +1,48 @@
-{% extends base.html %}
+{% extends 'base.html' %}
 
 <head>
     <title>Cadastro de célula</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-
+<main>
+    {% block content %} 
     <h1 class="h1-cadastro-celula">Cadastro de células</h1>
-    <form class="form-cadastro">
+    <form class="form-cadastro" method="post">
+        {% csrf_token %}
+        <div class="input">
+            <label for="novaCelula">Nova célula</label>
+            <input type="checkbox" name="novaCelula" id="novaCelula">
+        </div>
         <div class="inputs-cadastro">
             <div class="input">
                <label for="celula">Selecione a célula</label>
-                <select id="celula">
-                    <option value="celula">Célula x</option>
+                <select id="celula" name="celula">
+                    {% for celula in celulas %}
+                        <option value="{{ celula.pk }}">{{ celula.nome }} {{ celula.numero }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="input">
+                <label for="lider">Selecione o líder</label>
+                <select id="lider" name="lider">
+                    {% for lider in lideres %}
+                        <option value="{{ lider.pk }}">{{ lider.nome }}</option>
+                    {% endfor %}
                 </select>
             </div>
             <div class="input" hidden>
                 <label for="nome">Nome</label>
-                <input type="text" id="usuario" placeholder="Nome da célula" required>
+                <input type="text" id="usuario" placeholder="Nome da célula" name="nome">
             </div>
             <div class="input">
                 <label for="endereço">Endereço</label>
-                <input type="text" id="Endereço" placeholder="Digite o endereço da célula" required>
+                <input type="text" id="Endereço" placeholder="Digite o endereço da célula" name="endereco">
             </div>
             <div class="submit">
                  <input type="submit" id="submit" value="Cadastrar célula" >
             </div>
         </div>
     </form>
-</body>
-</html>
+    {% endblock %}
+</main>

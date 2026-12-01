@@ -22,5 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('pessoas/', include('pessoas.urls')),
     path('', RedirectView.as_view(url='/pessoas/login/')),
+    path('celulas/', include('celulas.urls'))
 
 ]

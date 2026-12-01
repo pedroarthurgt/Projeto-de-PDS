@@ -4,7 +4,8 @@ from pessoas.models import Lider
 # Create your models here.
 class Celula(models.Model):
     nome = models.CharField(max_length=20)
-    numero = models.IntegerField()  
+    numero = models.IntegerField()
+    endereco = models.CharField(max_length=100, blank=True, null=True)
     lider = models.ForeignKey('pessoas.Lider', on_delete=models.SET_NULL, related_name='celulas_lideradas', null=True)
 
     # def __init__(self, nome, numero, lider):

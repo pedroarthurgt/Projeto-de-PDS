@@ -4,8 +4,3 @@
 #         self.numero = numero
 #         self.lider = lider
 
-#     def multiplicarCelula(self):
-#         celula = Celula(self.nome, self.numero+1, self.lider)
-
-#     def mudarLider(self, lider):
-#         self.lider = lider
