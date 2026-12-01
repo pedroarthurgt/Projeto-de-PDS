@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django import forms
 
 # Create your models here.
 from datetime import date, datetime
@@ -8,13 +9,11 @@ class Usuario(models.Model):
     nomeUsuario = models.CharField(max_length=30, primary_key=True)
     senha = models.CharField(max_length=20)
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
     class Meta:
         abstract=True
-
-    @classmethod
-    def criar(cls, nomeUsuario, senha):
-        usuario = cls(nomeUsuario=nomeUsuario, senha=str(senha))
-        return usuario
 
     def mudarSenha(self, novaSenha):
         self.senha = novaSenha
@@ -36,16 +35,33 @@ class Usuario(models.Model):
 
 class Membro(models.Model):
     nome = models.CharField(max_length=40)
-    dataNascimento = models.DateField
-    batizado = models.BooleanField
+    dataNascimento = models.DateField()
+    batizado = models.BooleanField()
+    conversao = models.DateField(null=True, blank=True)
     congregacao = models.CharField(max_length=30)
-    celula = models.ForeignKey('celulas.Celula', on_delete=models.SET_NULL, null=True)
-    dataCelula = models.DateField
-    frequencia = models.IntegerField
+    celula = models.ForeignKey('celulas.Celula', on_delete=models.SET_NULL, null=True, blank=True, related_name='pessoas')
+    dataCelula = models.DateField(null=True, blank=True)
+    telefone = models.CharField(null=True, blank=True, max_length=20)
+    frequencia = models.IntegerField(default=0)
+    endereco = models.CharField(max_length=100, null=True, blank=True)
+    _proximo_id = 1
 
-    @classmethod
-    def criar(cls, nome, dataNascimento, batizado, congregacao, celula, dataCelula, frequencia):
-        membro = cls(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia)
+    def __init__(self, nome, dataNascimento, batizado, conversao, congregacao, celula, dataCelula, endereco, telefone):
+        self.id = self._proximo_id
+        self.nome=nome
+        self.dataNascimento=dataNascimento
+        self.batizado=batizado
+        self.conversao=conversao
+        self.congregacao=congregacao
+        self.celula=celula
+        self.dataCelula=dataCelula
+        self.endereco=endereco
+        self.telefone=telefone
+        self.frequencia=0
+        self._proximo_id+=1
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
     def adicionarMembro(self):
         self.save()
@@ -59,10 +75,12 @@ class Membro(models.Model):
         self.frequencia+=1
         self.save()
 
+    @classmethod
     def procurarPorNome(nome):
         membro = Membro.objects.filter(nome__icontains=nome)
         return membro
 
+    @classmethod
     def procurarPorNomeDataNascimento(nome, dataNascimento):
         membro = Membro.objects.filter(nome__icontains=nome, dataNascimento__icontains=dataNascimento)
         return membro
@@ -90,10 +108,27 @@ class Membro(models.Model):
 
 
 class Lider(Membro, Usuario):
-    ...
+    pass
 
-class Pastor(Lider, Usuario):
-    ...
+class Pastor(Membro, Usuario):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
-class Admnistrador(Usuario):
-    ...
+class Administrador(Usuario):
+    def adicionar(self):
+        admin = User.objects.create_superuser(username=self.nomeUsuario, password=str(self.senha))
+        self.admin = admin
+        admin.save()
+        return True
+
+# class MembroForm(forms.ModelForm):
+#     from celulas.models import Celula
+#     celula = forms.ModelChoiceField(
+#         queryset=Celula.objects.all()
+#         empty_label="Selecione uma célula"
+#     )
+
+#     class Meta:
+#         model= Membro
+#         fields=['nome', 'celula', 'telefone', 'dataNascimento', 'batizado', 'conversao', 'congregacao', 'dataCelula', 'endereco', 'frequencia']
+

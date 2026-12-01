@@ -1,13 +1,15 @@
-{%extends base.html%}
 
+{%extends 'base.html'%}
 <head>
     <title>Cadastro de pessoa</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-
+<main>
+    {% block content %}
     <h1 class="h1-cadastro-membro">Cadastro de pessoas</h1>
-    <form class="form-cadastro">
+    <form class="form-cadastro" method='POST' action="{% url 'cadastroP' %}">
+        {% csrf_token %}
         <div class="inputs-cadastro">
             <div class="input">
                 <label for="nome">Nome</label>
@@ -26,8 +28,8 @@
                 <input type="date" id="data-novonasc" required name="conversao">
             </div>
             <div class="input">
-                <label for="dataCelula">Endereço</label>
-                <input type="text" id="Endereço" placeholder="Digite o endereço (opcional)" name="endereco">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" placeholder="Digite o endereço (opcional)" name="endereco">
             </div>
             <div class="input">
                 <label for="batismo">Batismo</label>
@@ -38,8 +40,10 @@
             </div>
             <div class="input">
                 <label for="celula">Célula</label>
-                <select id="celula" required name="celula">
-                    <option value="celula">Célula x</option>
+                <select id="celula" name="celula">
+                    {% for celula in celulas %}
+                        <option value="{{ celula }}">{{ celula.nome }}</option>
+                    {% endfor %}
                 </select>
             </div>
             <div class="input">
@@ -50,12 +54,12 @@
             </div>
             <div class="input">
                 <label for="dataCelula">Data Célula</label>
-                <input type="text" id="dataCelula" required name="dataCelula">
+                <input type="date" id="dataCelula" name="dataCelula">
             </div>
             <div class="submit">
-                 <input type="submit" id="submit" value="Cadastrar Membro" >
+                 <input type="submit" id="submit" value="Cadastrar Membro">
             </div>
         </div>
     </form>
-</body>
-</html>
+    {% endblock %}
+</main>

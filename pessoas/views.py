@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
-from .models import Membro, Lider, Pastor, Admnistrador, Usuario
+from .models import Membro, Lider, Pastor, Administrador, Usuario
+from celulas.models import Celula
 
 # Create your views here.
 def login_view(request):
@@ -43,29 +44,38 @@ def removerPastor(request):
         if Pastor is not None:
             Pastor.delete()
 
-def removerAdmnistrador(request):
+def removerAdministrador(request):
     if request.method == 'POST':
         nome=request.POST.get("usuario")
 
-        admnistrador = Admnistrador.procurarPorNome(nome)
+        admnistrador = Administrador.procurarPorNome(nome)
         if admnistrador is not None:
             admnistrador.delete()
         
 
 def dashboard(request):
     return render(request, 'pessoas/dashboard.html')
+   
 def cadastroPessoa(request):
+    celulas = Celula.objects.order_by("nome", "numero")
+
     if request.method == 'POST':
         nome=request.POST.get("nome")
         dataNascimento=request.POST.get("dataNascimento")
         batizado = request.POST.get("batizado")
+        if batizado == "sim":
+            batizado = True
+        else :
+            batizado = False
         conversao = request.POST.get("conversao")
         congregacao = request.POST.get("congregacao")
         celula = request.POST.get("celula")
         dataCelula=request.POST.get("dataCelula")
         endereco = request.POST.get("endereco")
+        numero = request.POST.get("numero")
         frequencia=0
-        membro = Membro.criar(nome, dataNascimento, batizado, congregacao, celula, dataCelula, frequencia, conversao, endereco)
+        celula = Celula.objects.filter(nome__icontains=celula).first()
+        membro = Membro(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, conversao=conversao, endereco=endereco, telefone=numero)
         membro.adicionarMembro()
         
-    return render(request, 'pessoas/cadastroPessoa.html')
+    return render(request, 'pessoas/cadastroPessoa.html', {"celulas" : celulas})
