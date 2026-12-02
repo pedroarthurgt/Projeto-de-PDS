@@ -5,9 +5,10 @@
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
+{% block content %}
 <main>
-    {% block content %}
-    <h1 class="h1-cadastro-membro">Cadastro de pessoas</h1>
+    <h1>Cadastro de pessoas</h1>
     <form class="form-cadastro" method='POST' action="{% url 'cadastroP' %}">
         {% csrf_token %}
         <div class="inputs-cadastro">
@@ -61,5 +62,5 @@
             </div>
         </div>
     </form>
-    {% endblock %}
 </main>
+{% endblock %}

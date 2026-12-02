@@ -64,7 +64,7 @@ def cadastroPessoa(request):
         batizado = request.POST.get("batizado")
         if batizado == "sim":
             batizado = True
-        else :
+        else:
             batizado = False
         conversao = request.POST.get("conversao")
         congregacao = request.POST.get("congregacao")
@@ -78,3 +78,28 @@ def cadastroPessoa(request):
         membro.adicionarMembro()
         
     return render(request, 'pessoas/cadastroPessoa.html', {"celulas" : celulas})
+
+def cadastroLP(request):
+    celulas = Celula.objects.order_by("nome", "numero")
+
+    if request.method == 'POST':
+        nome=request.POST.get("nome")
+        dataNascimento=request.POST.get("dataNascimento")
+        batizado = request.POST.get("batizado")
+        if batizado == "sim":
+            batizado = True
+        else:
+            batizado = False
+        conversao = request.POST.get("conversao")
+        congregacao = request.POST.get("congregacao")
+        celula = request.POST.get("celula")
+        dataCelula=request.POST.get("dataCelula")
+        endereco = request.POST.get("endereco")
+        numero = request.POST.get("numero")
+        frequencia=0
+        celula = Celula.objects.filter(nome__icontains=celula).first()
+        cargo = request.POST.get("cargo")
+        membro = Lider(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, conversao=conversao, endereco=endereco, telefone=numero, cargo=cargo)
+        membro.adicionarMembro()
+        
+    return render(request, 'pessoas/cadastroLP.html', {"celulas" : celulas})

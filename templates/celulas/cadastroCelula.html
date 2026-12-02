@@ -1,18 +1,15 @@
 {% extends 'base.html' %}
-
-<head>
-    <title>Cadastro de célula</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
+
+{% block content %} 
 <main>
-    {% block content %} 
-    <h1 class="h1-cadastro-celula">Cadastro de células</h1>
+    <h1>Cadastro de células</h1>
     <form class="form-cadastro" method="post">
         {% csrf_token %}
         <div class="input">
             <label for="novaCelula">Nova célula</label>
-            <input type="checkbox" name="novaCelula" id="novaCelula" onchange="checkMarcar()" value="True">
+            <input class="form-check-label" type="checkbox" name="novaCelula" id="novaCelula" onchange="checkMarcar()" value="True">
         </div>
         <div class="inputs-cadastro">
             <div class="input" id="divCelula">
@@ -45,5 +42,5 @@
         </div>
     </form>
     <script src="../../static/js/scriptCadastroCelula.js"></script>
-    {% endblock %}
 </main>
+{% endblock %}

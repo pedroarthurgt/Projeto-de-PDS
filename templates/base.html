@@ -13,16 +13,24 @@
     <!-- Header -->
     <nav class="navbar navbar-translucent md:navbar-expand" data-bs-theme="dark">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">SAMIBB</a>
+            <a class="navbar-brand" href="{% url 'dashboard' %}">SAMIBB</a>
             <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Início</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{% url 'cadastroP' %}">Pessoas</a>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Pessoas
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="#">Listar pessoa</a>
+                    <a class="dropdown-item" href="{% url 'cadastroP' %}">Cadastrar pessoa</a>
+                    <a class="dropdown-item" href="#">Remover pessoa</a>
+                    <a class="dropdown-item" href="#">Editar pessoa</a>
+                </div>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{% url 'cadastroC' %}">Células</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'cadastroLP' %}">Líderes/Pastores</a>
             </li>
             </ul>
         </div>

@@ -17,11 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import RedirectView
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('pessoas/', include('pessoas.urls')),
     path('', RedirectView.as_view(url='/pessoas/login/')),
     path('celulas/', include('celulas.urls'))
-
-]
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
