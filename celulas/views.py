@@ -9,10 +9,11 @@ def cadastroCelula(request):
     lideres = Lider.objects.all()
 
     if request.method == 'POST':
-        if request.POST.get("novaCelula") == True:
+        if request.POST.get("novaCelula") in "True":
             nome=request.POST.get("nome")
             endereco=request.POST.get("endereco")
             liderId=request.POST.get("lider")
+            liderId=Lider.objects.filter(nomeUsuario__icontains=liderId).first().id
             novaCelula=Celula(nome, 1, liderId, endereco)
         else:
             celulaId=request.POST.get("celula")

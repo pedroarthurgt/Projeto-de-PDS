@@ -51,7 +51,6 @@ def removerAdministrador(request):
         admnistrador = Administrador.procurarPorNome(nome)
         if admnistrador is not None:
             admnistrador.delete()
-        
 
 def dashboard(request):
     return render(request, 'pessoas/dashboard.html')

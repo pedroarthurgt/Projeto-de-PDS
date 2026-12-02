@@ -12,10 +12,10 @@
         {% csrf_token %}
         <div class="input">
             <label for="novaCelula">Nova célula</label>
-            <input type="checkbox" name="novaCelula" id="novaCelula">
+            <input type="checkbox" name="novaCelula" id="novaCelula" onchange="checkMarcar()" value="True">
         </div>
         <div class="inputs-cadastro">
-            <div class="input">
+            <div class="input" id="divCelula">
                <label for="celula">Selecione a célula</label>
                 <select id="celula" name="celula">
                     {% for celula in celulas %}
@@ -31,7 +31,7 @@
                     {% endfor %}
                 </select>
             </div>
-            <div class="input" hidden>
+            <div class="input" id="divNome">
                 <label for="nome">Nome</label>
                 <input type="text" id="usuario" placeholder="Nome da célula" name="nome">
             </div>
@@ -44,5 +44,6 @@
             </div>
         </div>
     </form>
+    <script src="../../static/js/scriptCadastroCelula.js"></script>
     {% endblock %}
 </main>
