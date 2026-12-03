@@ -100,6 +100,7 @@ def removerLP(request):
             pastor.delete()
 
 def atualizarMembro(request):
+    celulas = Celula.objects.order_by("nome", "numero")
     if request.method == "POST":
         nomeP = request.POST.get("nomeP")
         dataNascimentoP = request.POST.get("dataNascimentoP")
@@ -115,9 +116,12 @@ def atualizarMembro(request):
             "numero": request.POST.get("numero")
         }
         dictMembro = {k: v for k, v in dictMembro.items() if v!=""}
-        Membro.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictMembro)
+    Membro.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictMembro)
+
+    return render(request, 'pessoas/cadastroPessoa.html', {"celulas" : celulas})
 
 def atualizarLP(request):
+    celulas = Celula.objects.order_by("nome", "numero")
     if request.method == "POST":
         nomeP = request.POST.get("nomeP")
         dataNascimentoP = request.POST.get("dataNascimentoP")
