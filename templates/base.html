@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAMMIBB</title>
+    
+    {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css'%}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 </head>
@@ -20,10 +22,10 @@
                 Pessoas
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <a class="dropdown-item" href="#">Listar pessoa</a>
-                    <a class="dropdown-item" href="{% url 'cadastroP' %}">Cadastrar pessoa</a>
-                    <a class="dropdown-item" href="#">Remover pessoa</a>
-                    <a class="dropdown-item" href="#">Editar pessoa</a>
+                    <a class="dropdown-item" href="{% url 'listarM' %}">Listar pessoa</a>
+                    <a class="dropdown-item" href="{% url 'cadastroM' %}">Cadastrar pessoas</a>
+                    <a class="dropdown-item" href="#">Remover pessoas</a>
+                    <a class="dropdown-item" href="#">Editar pessoas</a>
                 </div>
             </li>
             <li class="nav-item">

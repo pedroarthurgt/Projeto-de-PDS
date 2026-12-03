@@ -2,9 +2,6 @@
     box-sizing: border-box;
 }
 
-body{
-}
-
 main{
     background-color: white;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -15,7 +12,7 @@ main{
     justify-content: center;
     flex-direction: column;
     flex-wrap: wrap;
-    padding: 8%;    
+    padding: 4%;
 }
 
 /*Tela de login*/
@@ -119,4 +116,29 @@ h1{
     flex-wrap: wrap;
     height: 50%;
     width: 100%;
+}
+
+/*Tela de listagem*/
+.main-listagem{
+    background-color: white;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 2%; 
+    padding-right: 5%;  
+}
+
+.conjunto-cards{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    padding-top: 2%;
 }
