@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from .models import Membro, Lider, Pastor, Administrador, Usuario
 from celulas.models import Celula
 
@@ -17,9 +18,16 @@ def login_view(request):
 
     return render(request, 'pessoas/login.html')
 
+@login_required(login_url='login')
+def logout_view(request):
+    logout(request)
+    return redirect('login')
+
+@login_required(login_url='login')
 def dashboard(request):
     return render(request, 'pessoas/dashboard.html')
-   
+
+@login_required(login_url='login')
 def cadastroPessoa(request):
     celulas = Celula.objects.order_by("nome", "numero")
 
@@ -46,7 +54,10 @@ def cadastroPessoa(request):
         
     return render(request, 'pessoas/cadastroMembro.html', {"celulas" : celulas})
 
+@login_required(login_url='login')
 def cadastroLP(request):
+    if not request.user.is_authenticated:
+        return redirect()
     celulas = Celula.objects.order_by("nome", "numero")
     def limparData(data):
         return data if data else None
@@ -81,13 +92,15 @@ def cadastroLP(request):
         
     return render(request, 'pessoas/cadastroLP.html', {"celulas" : celulas})
 
+@login_required(login_url='login')
 def removerMembro(request):
     if request.method == "POST":
         nome=request.POST.get("nome")
         dataNascimento=request.POST.get("dataNascimento")
-        membro = Membro.objects.filter(nome__icontains=nome, dataNascimento__icontains=dataNascimento)
+        membro = Membro.objects.filter(nome__icontains=nome, dataNascimento__icontains=dataNascimento).first()
         membro.delete()
 
+@login_required(login_url='login')
 def removerLP(request):
     if request.method == "POST":
         nomeUsuario=request.POST.get("nomeUsuario")
@@ -99,6 +112,7 @@ def removerLP(request):
             pastor = Pastor.objects.filter(nomeUsuario__icontains=nomeUsuario).first()
             pastor.delete()
 
+@login_required(login_url='login')
 def atualizarMembro(request):
     celulas = Celula.objects.order_by("nome", "numero")
     if request.method == "POST":
@@ -120,6 +134,7 @@ def atualizarMembro(request):
 
     return render(request, 'pessoas/cadastroPessoa.html', {"celulas" : celulas})
 
+@login_required(login_url='login')
 def atualizarLP(request):
     celulas = Celula.objects.order_by("nome", "numero")
     if request.method == "POST":
@@ -148,6 +163,7 @@ def atualizarLP(request):
             Pastor.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictPastor)
     return render(request, 'pessoas/cadastroLP.html', {"celulas" : celulas})
 
+@login_required(login_url='login')
 def listarMembros(request):
     membros = Membro.objects.all()
     return render(request, 'pessoas/listarMembro.html', {"membros": membros})
