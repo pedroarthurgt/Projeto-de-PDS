@@ -44,7 +44,7 @@ def cadastroPessoa(request):
 
         Membro.objects.create(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, endereco=endereco, telefone=numero)
         
-    return render(request, 'pessoas/cadastroPessoa.html', {"celulas" : celulas})
+    return render(request, 'pessoas/cadastroMembro.html', {"celulas" : celulas})
 
 def cadastroLP(request):
     celulas = Celula.objects.order_by("nome", "numero")
@@ -93,10 +93,10 @@ def removerLP(request):
         nomeUsuario=request.POST.get("nomeUsuario")
         cargo=request.POST.get("cargo")
         if cargo == "Lider":
-            lider = Lider.objects.filter(nomeUsuario__icontains=nomeUsuario)
+            lider = Lider.objects.filter(nomeUsuario__icontains=nomeUsuario).first()
             lider.delete()
         else:
-            pastor = Pastor.objects.filter(nomeUsuario__icontains=nomeUsuario)
+            pastor = Pastor.objects.filter(nomeUsuario__icontains=nomeUsuario).first()
             pastor.delete()
 
 def atualizarMembro(request):
@@ -147,3 +147,7 @@ def atualizarLP(request):
             dictPastor = {k: v for k, v in dictP.items() if v!=""}
             Pastor.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictPastor)
     return render(request, 'pessoas/cadastroLP.html', {"celulas" : celulas})
+
+def listarMembros(request):
+    membros = Membro.objects.all()
+    return render(request, 'pessoas/listarMembro.html', {"membros": membros})
