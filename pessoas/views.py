@@ -17,41 +17,6 @@ def login_view(request):
 
     return render(request, 'pessoas/login.html')
 
-def removerMembro(request):
-    if request.method == 'POST':
-        nome=request.POST.get("nome")
-        dataNascimento=request.POST.get("dataNascimento")
-
-        membro = Membro.procurarPorNomeDataNascimento(nome, dataNascimento)
-        if membro is not None:
-            membro.delete()
-
-def removerLider(request):
-    if request.method == 'POST':
-        nome=request.POST.get("nome")
-        dataNascimento=request.POST.get("dataNascimento")
-
-        lider = Lider.procurarPorNomeDataNascimento(nome, dataNascimento)
-        if lider is not None:
-            lider.delete()
-
-def removerPastor(request):
-    if request.method == 'POST':
-        nome=request.POST.get("nome")
-        dataNascimento=request.POST.get("dataNascimento")
-
-        pastor = Pastor.procurarPorNomeDataNascimento(nome, dataNascimento)
-        if Pastor is not None:
-            Pastor.delete()
-
-def removerAdministrador(request):
-    if request.method == 'POST':
-        nome=request.POST.get("usuario")
-
-        admnistrador = Administrador.procurarPorNome(nome)
-        if admnistrador is not None:
-            admnistrador.delete()
-
 def dashboard(request):
     return render(request, 'pessoas/dashboard.html')
    
@@ -114,4 +79,67 @@ def cadastroLP(request):
         else:
             print("Já tem alguém com o mesmo nome de usuário")
         
+    return render(request, 'pessoas/cadastroLP.html', {"celulas" : celulas})
+
+def removerMembro(request):
+    if request.method == "POST":
+        nome=request.POST.get("nome")
+        dataNascimento=request.POST.get("dataNascimento")
+        membro = Membro.objects.filter(nome__icontains=nome, dataNascimento__icontains=dataNascimento)
+        membro.delete()
+
+def removerLP(request):
+    if request.method == "POST":
+        nomeUsuario=request.POST.get("nomeUsuario")
+        cargo=request.POST.get("cargo")
+        if cargo == "Lider":
+            lider = Lider.objects.filter(nomeUsuario__icontains=nomeUsuario)
+            lider.delete()
+        else:
+            pastor = Pastor.objects.filter(nomeUsuario__icontains=nomeUsuario)
+            pastor.delete()
+
+def atualizarMembro(request):
+    if request.method == "POST":
+        nomeP = request.POST.get("nomeP")
+        dataNascimentoP = request.POST.get("dataNascimentoP")
+        dictMembro = {
+            "nome": request.POST.get("nome"),
+            "dataNascimento": request.POST.get("dataNascimento"),
+            "batizado": True if request.POST.get("batizado") == "sim" else False,
+            "conversao": request.POST.get("conversao"),
+            "congregacao": request.POST.get("congregacao"),
+            "celula": Celula.objects.filter(nome__icontains=request.POST.get("celula")).first(),
+            "dataCelula": request.POST.get("dataCelula"),
+            "endereco": request.POST.get("endereco"),
+            "numero": request.POST.get("numero")
+        }
+        dictMembro = {k: v for k, v in dictMembro.items() if v!=""}
+        Membro.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictMembro)
+
+def atualizarLP(request):
+    if request.method == "POST":
+        nomeP = request.POST.get("nomeP")
+        dataNascimentoP = request.POST.get("dataNascimentoP")
+        cargo = request.POST.get("cargo")
+        dictP = {
+            "nome": request.POST.get("nome"),
+            "dataNascimento": request.POST.get("dataNascimento"),
+            "batizado": True if request.POST.get("batizado") == "sim" else False,
+            "conversao": request.POST.get("conversao"),
+            "congregacao": request.POST.get("congregacao"),
+            "celula": Celula.objects.filter(nome__icontains=request.POST.get("celula")).first(),
+            "dataCelula": request.POST.get("dataCelula"),
+            "endereco": request.POST.get("endereco"),
+            "numero": request.POST.get("numero"),
+            "nomeUsuario": request.POST.get("nomesuario"),
+            "senha": request.POST.get("senha")
+        }
+
+        if cargo == "Lider":
+            dictLider = {k: v for k, v in dictP.items() if v!=""}
+            Lider.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictLider)
+        else:
+            dictPastor = {k: v for k, v in dictP.items() if v!=""}
+            Pastor.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictPastor)
     return render(request, 'pessoas/cadastroLP.html', {"celulas" : celulas})

@@ -13,7 +13,7 @@
         {% csrf_token %}
         <div class="inputs-cadastro">
             <div class="input">
-                <label for="nome">Nome</label>
+                <label for="nome">Nome *</label>
                 <input type="text" id="usuario" placeholder="Nome completo" required name="nome">
             </div>
             <div class="input">
@@ -21,7 +21,7 @@
                 <input type="tel" id="contato" placeholder="(00) 00000-0000" name="contato">
             </div>
             <div class="input">
-                <label for="data-nascimento">Nascimento</label>
+                <label for="data-nascimento">Data de nascimento *</label>
                 <input type="date" id="data-nascimento" required name="dataNascimento">
             </div>
             <div class="input">
@@ -33,7 +33,7 @@
                 <input type="text" id="endereco" placeholder="Digite o endereço (opcional)" name="endereco">
             </div>
             <div class="input">
-                <label for="batismo">Batismo</label>
+                <label for="batismo">Batismo *</label>
                 <select id="batismo" required name="batismo">
                     <option value="batismo">Sim</option>
                     <option value="batismo">Não</option>
@@ -42,13 +42,14 @@
             <div class="input">
                 <label for="celula">Célula</label>
                 <select id="celula" name="celula">
+                    <option value="">Sem célula</option>
                     {% for celula in celulas %}
                         <option value="{{ celula.pk }}">{{ celula.nome }}</option>
                     {% endfor %}
                 </select>
             </div>
             <div class="input">
-                <label for="congregacao">Congregação</label>
+                <label for="congregacao">Congregação *</label>
                 <select id="congregacao" required name="congregacao">
                     <option value="congregacao">congregacao x</option>
                 </select>
