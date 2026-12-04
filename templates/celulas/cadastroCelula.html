@@ -5,11 +5,11 @@
 {% block content %} 
 <main>
     <h1>Cadastro de células</h1>
-    <form class="form-cadastro" method="post">
+    <form class="form-cadastro" method="post"  action="{% url 'cadastroC' %}">
         {% csrf_token %}
-        <div class="input">
-            <label for="novaCelula">Nova célula</label>
-            <input class="form-check-label" type="checkbox" name="novaCelula" id="novaCelula" onchange="checkMarcar()" value="True">
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" name="novaCelula" id="novaCelula" onchange="checkMarcar()" value="True">
+            <label class="form-check-label" for="novaCelula">Nova célula</label>
         </div>
         <div class="inputs-cadastro">
             <div class="input" id="divCelula">

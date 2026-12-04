@@ -6,5 +6,6 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name="dashboard"),
     path('cadastroMembro/', views.cadastroPessoa, name="cadastroM"),
     path('listarMembro/', views.listarMembros, name="listarM"),
-    path('cadastroLP/', views.cadastroLP, name="cadastroLP")
+    path('cadastroLP/', views.cadastroLP, name="cadastroLP"),
+    path('logout/', views.logout_view, name="logout")
 ]

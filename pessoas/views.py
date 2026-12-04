@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from .models import Membro, Lider, Pastor, Administrador, Usuario
 from celulas.models import Celula
 
@@ -16,6 +16,10 @@ def login_view(request):
             return redirect('dashboard')
 
     return render(request, 'pessoas/login.html')
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
 
 def dashboard(request):
     return render(request, 'pessoas/dashboard.html')
@@ -59,10 +63,10 @@ def cadastroLP(request):
             batizado = True
         else:
             batizado = False
-            conversao = limparData(request.POST.get("conversao"))
-            congregacao = request.POST.get("congregacao")
-            celula = request.POST.get("celula") or None
-            dataCelula=limparData(request.POST.get("dataCelula"))
+        conversao = limparData(request.POST.get("conversao"))
+        congregacao = request.POST.get("congregacao")
+        celula = request.POST.get("celula")
+        dataCelula=limparData(request.POST.get("dataCelula")) or None
         endereco = request.POST.get("endereco") or None
         numero = request.POST.get("numero") or None
         nomeUsuario=request.POST.get("nomeUsuario")
