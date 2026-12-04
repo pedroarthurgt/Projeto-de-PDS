@@ -7,7 +7,7 @@ from django.contrib.auth.models import AbstractBaseUser
 # Create your models here.
 from datetime import date, datetime
 
-class Usuario(AbstractBaseUser):
+class Usuario(models.Model):
     nomeUsuario = models.CharField(max_length=30, primary_key=True)
     senha = models.CharField(max_length=20)
     
