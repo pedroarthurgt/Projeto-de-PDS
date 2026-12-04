@@ -28,14 +28,18 @@
                     <a class="dropdown-item" href="#">Editar pessoas</a>
                 </div>
             </li>
+            {% if usuarioClasse != "Lider" %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cadastroC' %}">Células</a>
+                </li>
+            {% endif %}
+            {% if usuarioClasse != "Lider" %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cadastroLP' %}">Líderes/Pastores</a>
+                </li>
+            {% endif %}
             <li class="nav-item">
-                <a class="nav-link" href="{% url 'cadastroC' %}">Células</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{% url 'cadastroLP' %}">Líderes/Pastores</a>
-            </li>
-            <li class="nav-item">
-                <a href="{% url 'logout' %}">Log out</a>
+                <a class="nav-link" href="{% url 'logout' %}">Log out</a>
             </li>
             </ul>
         </div>

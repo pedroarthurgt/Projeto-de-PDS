@@ -47,8 +47,6 @@ def cadastroPessoa(request):
         numero = request.POST.get("numero")
         frequencia=0
         celula = Celula.objects.filter(nome__icontains=celula).first()
-        # membro = Membro(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, endereco=endereco, telefone=numero)
-        # membro.adicionarMembro()
 
         Membro.objects.create(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, endereco=endereco, telefone=numero)
         
@@ -70,10 +68,10 @@ def cadastroLP(request):
             batizado = True
         else:
             batizado = False
-            conversao = limparData(request.POST.get("conversao"))
-            congregacao = request.POST.get("congregacao")
-            celula = request.POST.get("celula") or None
-            dataCelula=limparData(request.POST.get("dataCelula"))
+        conversao = limparData(request.POST.get("conversao"))
+        congregacao = request.POST.get("congregacao")
+        celula = request.POST.get("celula")
+        dataCelula=limparData(request.POST.get("dataCelula"))
         endereco = request.POST.get("endereco") or None
         numero = request.POST.get("numero") or None
         nomeUsuario=request.POST.get("nomeUsuario")
@@ -82,7 +80,7 @@ def cadastroLP(request):
         celula = Celula.objects.filter(nome__icontains=celula).first()
         cargo = request.POST.get("cargo")
         if not Administrador.objects.filter(nomeUsuario__icontains=nomeUsuario).exists() and not Lider.objects.filter(nomeUsuario__icontains=nomeUsuario).exists() and not Pastor.objects.filter(nomeUsuario__icontains=nomeUsuario).exists():
-            if cargo == "Lider":
+            if cargo == "lider":
                 Lider.objects.create(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, conversao=conversao, endereco=endereco, telefone=numero, nomeUsuario=nomeUsuario, senha=senha)
             
             else:
