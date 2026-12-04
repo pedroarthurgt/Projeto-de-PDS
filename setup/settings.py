@@ -81,10 +81,10 @@ WSGI_APPLICATION = 'setup.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'db_sammibb',
-        'USER': 'root',
-        'PASSWORD': '',
-        'HOST': 'localhost',
+        'NAME': '20231164010013db_sammibb',
+        'USER': '20231164010013',
+        'PASSWORD': '20231164010013+nascimento',
+        'HOST': '10.225.0.4',
         'PORT': '3306',
     }
 }
