@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .models import Membro, Lider, Pastor, Administrador, Usuario
@@ -92,11 +92,11 @@ def cadastroLP(request):
 
 @login_required(login_url='login')
 def removerMembro(request):
-    if request.method == "POST":
-        nome=request.POST.get("nome")
-        dataNascimento=request.POST.get("dataNascimento")
-        membro = Membro.objects.filter(nome__icontains=nome, dataNascimento__icontains=dataNascimento).first()
+    if (request.method == "GET"):
+        membro_id=request.GET.get("membro")
+        membro=get_object_or_404(Membro, id=membro_id)
         membro.delete()
+    return redirect('listarM')
 
 @login_required(login_url='login')
 def removerLP(request):
