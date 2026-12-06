@@ -3,6 +3,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .models import Membro, Lider, Pastor, Administrador, Usuario
 from celulas.models import Celula
+from django.contrib.auth.models import User
 
 # Create your views here.
 def login_view(request):
@@ -82,9 +83,11 @@ def cadastroLP(request):
         if not Administrador.objects.filter(nomeUsuario__icontains=nomeUsuario).exists() and not Lider.objects.filter(nomeUsuario__icontains=nomeUsuario).exists() and not Pastor.objects.filter(nomeUsuario__icontains=nomeUsuario).exists():
             if cargo == "lider":
                 Lider.objects.create(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, conversao=conversao, endereco=endereco, telefone=numero, nomeUsuario=nomeUsuario, senha=senha)
+                User.objects.create_user(username=nomeUsuario, password=senha)
             
             else:
                 Pastor.objects.create(nome=nome, dataNascimento=dataNascimento, batizado=batizado, congregacao=congregacao, celula=celula, dataCelula=dataCelula, frequencia=frequencia, conversao=conversao, endereco=endereco, telefone=numero, nomeUsuario=nomeUsuario, senha=senha)
+                User.objects.create_superuser(username=nomeUsuario, password=senha)
         else:
             print("Já tem alguém com o mesmo nome de usuário")
         
@@ -163,5 +166,10 @@ def atualizarLP(request):
 
 @login_required(login_url='login')
 def listarMembros(request):
+    pesquisa=""
+    if request.method=="POST":
+        pesquisa=request.POST.get("pesquisa", "").strip()
     membros = Membro.objects.all()
+    if pesquisa: 
+        membros=Membro.objects.all().filter(nome__icontains=pesquisa)
     return render(request, 'pessoas/listarMembro.html', {"membros": membros})

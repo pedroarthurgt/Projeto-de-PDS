@@ -1,28 +1,27 @@
-let nome=document.getElementById("divNome");
-nome.style.visibility="hidden";
-nome.style.display = "none";
-celula.setAttribute("required", "")
-celula.required=true
+let divNome=document.getElementById("divNome");
+let divCelula=document.getElementById("divCelula")
+let selectCelula = document.getElementById("celula");
+let inputNome = document.getElementById("nome");
+
+
+function setRequired(el, req) {
+    if (req) {
+        el.setAttribute("required", "");
+    } else {
+        el.removeAttribute("required");
+    }
+}
 
 function checkMarcar() {
-    let celula = document.getElementById("divCelula");
-    let nome = document.getElementById("divNome");
-
     if (document.getElementById("novaCelula").checked) {
-        celula.style.visibility="hidden";
-        nome.style.visibility="visible";
-        celula.style.display = "none";
-        nome.style.display = "block";
-        nome.setAttribute("required", "");
-        nome.required=true;
-        celula.removeAttribute("required");
+        divCelula.style.display="none";
+        divNome.style.display="block";
+        setRequired(selectCelula, false);
+        setRequired(inputNome, true);
     } else {
-        celula.style.visibility="visible";
-        nome.style.visibility="hidden";
-        celula.style.display = "block";
-        nome.style.display="none";
-        nome.removeAttribute("required");
-        celula.setAttribute("required", "");
-        celula.required=true;
+        divCelula.style.display="block";
+        divNome.style.display="none";
+        setRequired(selectCelula, true);
+        setRequired(inputNome, false);
     }
 }

@@ -112,6 +112,7 @@ class Membro(models.Model):
 class Lider(Membro, Usuario):
     pass
 
+
 class Pastor(Membro, Usuario):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
