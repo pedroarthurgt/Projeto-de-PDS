@@ -5,25 +5,45 @@
 <main class="main-listagem">
     <h1>Pessoas cadastradas</h1>
     <div class="conjunto-cards">
-        {% for membro in membros %}
-        <div class="card" style="width: 18rem;">
-            <div class="card-header"><b>Nome Completo:</b> <br> {{membro.nome}}</div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><b>Data de Nascimento:</b> <br> {{membro.dataNascimento}}</li>
-                <li class="list-group-item"><b>Data de conversão:</b> <br> {{membro.conversao}}</li>
-                <li class="list-group-item"><b>É batizado:</b> <br> {{membro.batizado}}</li>
-                <li class="list-group-item"><b>Endereço:</b> <br> {{membro.endereco}}</li>
-                <li class="list-group-item"><b>Célula que pertence:</b> <br> {{membro.celula}}</li>
-                <li class="list-group-item"><b>Data que foi à célula:</b> <br> {{membro.dataCelula}}</li>
-                <li class="list-group-item"><b>Presenças:</b> <br> {{membro.frequencia}}</li>
-                <li class="list-group-item"><b>Congregação que pertence:</b> <br> {{membro.congregacao}}</li>
-                <!-- <li class="list-group-item"><b>Cargo que exerce:</b> <br> {{membro.congregacao}}</li> -->
-            </ul>
-            <div class="botoes-remover-editar">
-                <a href="#" class="btn btn-primary">Editar</a>
-                <button type="button" class="btn btn-danger">Remover</button>
+        {% for pastor in pastores %}
+            <div class="card" style="width: 18rem;">
+                <div class="card-header"><b>Nome Completo:</b> <br> {{pastor.nome}}</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Data de Nascimento:</b> <br> {{pastor.dataNascimento}}</li>
+                    <li class="list-group-item"><b>Data de conversão:</b> <br> {{pastor.conversao}}</li>
+                    <li class="list-group-item"><b>É batizado:</b> <br> {{pastor.batizado}}</li>
+                    <li class="list-group-item"><b>Endereço:</b> <br> {{pastor.endereco}}</li>
+                    <li class="list-group-item"><b>Célula que pertence:</b> <br> {{pastor.celula}}</li>
+                    <li class="list-group-item"><b>Data que foi à célula:</b> <br> {{pastor.dataCelula}}</li>
+                    <li class="list-group-item"><b>Presenças:</b> <br> {{pastor.frequencia}}</li>
+                    <li class="list-group-item"><b>Congregação que pertence:</b> <br> {{pastor.congregacao}}</li>
+                    <li class="list-group-item"><b>Cargo que exerce:</b> <br> Pastor</li>
+                </ul>
+                <div class="botoes-remover-editar">
+                    <a href="#" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'removerLP' %}?pessoa_id={{pastor.id}}&cargo=Pastor">Remover</a>
+                </div>
             </div>
-        </div>
+        {% endfor %}
+        {% for lider in lideres %}
+            <div class="card" style="width: 18rem;">
+                <div class="card-header"><b>Nome Completo:</b> <br> {{lider.nome}}</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Data de Nascimento:</b> <br> {{lider.dataNascimento}}</li>
+                    <li class="list-group-item"><b>Data de conversão:</b> <br> {{lider.conversao}}</li>
+                    <li class="list-group-item"><b>É batizado:</b> <br> {{lider.batizado}}</li>
+                    <li class="list-group-item"><b>Endereço:</b> <br> {{lider.endereco}}</li>
+                    <li class="list-group-item"><b>Célula que pertence:</b> <br> {{lider.celula}}</li>
+                    <li class="list-group-item"><b>Data que foi à célula:</b> <br> {{lider.dataCelula}}</li>
+                    <li class="list-group-item"><b>Presenças:</b> <br> {{lider.frequencia}}</li>
+                    <li class="list-group-item"><b>Congregação que pertence:</b> <br> {{lider.congregacao}}</li>
+                    <li class="list-group-item"><b>Cargo que exerce:</b> <br> Lider</li>
+                </ul>
+                <div class="botoes-remover-editar">
+                    <a href="#" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'removerLP' %}?pessoa_id={{lider.id}}&cargo=Lider">Remover</a>
+                </div>
+            </div>
         {% endfor %}
     </div>
 </main>

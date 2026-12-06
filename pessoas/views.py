@@ -103,15 +103,16 @@ def removerMembro(request):
 
 @login_required(login_url='login')
 def removerLP(request):
-    if request.method == "POST":
-        nomeUsuario=request.POST.get("nomeUsuario")
-        cargo=request.POST.get("cargo")
+    if request.method == "GET":
+        pessoa_id=request.GET.get("pessoa_id")
+        cargo=request.GET.get("cargo")
         if cargo == "Lider":
-            lider = Lider.objects.filter(nomeUsuario__icontains=nomeUsuario).first()
+            lider = get_object_or_404(Lider, id=pessoa_id)
             lider.delete()
-        else:
-            pastor = Pastor.objects.filter(nomeUsuario__icontains=nomeUsuario).first()
+        elif cargo == "Pastor":
+            pastor = get_object_or_404(Pastor, id=pessoa_id)
             pastor.delete()
+    return redirect('listarLP')
 
 @login_required(login_url='login')
 def atualizarMembro(request):
@@ -173,3 +174,15 @@ def listarMembros(request):
     if pesquisa: 
         membros=Membro.objects.all().filter(nome__icontains=pesquisa)
     return render(request, 'pessoas/listarMembro.html', {"membros": membros})
+
+@login_required(login_url='login')
+def listarLP(request):
+    pesquisa=""
+    if request.method=="post":
+        pesquisa=request.POST.get("pesquisa", "").strip()
+    lideres=Lider.objects.all()
+    pastores=Pastor.objects.all()
+    if pesquisa:
+        lideres=Lider.objects.all().filter(nome__icontains=pesquisa)
+        pastores=Pastor.objects.all().filter(nome__icontains=pesquisa)
+    return render(request, 'pessoas/listarLP.html', {"lideres": lideres, "pastores": pastores})
