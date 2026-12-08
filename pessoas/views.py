@@ -170,9 +170,9 @@ def listarMembros(request):
     pesquisa=""
     if request.method=="POST":
         pesquisa=request.POST.get("pesquisa", "").strip()
-    membros = Membro.objects.all()
+    membros = Membro.objects.all().exclude(lider__isnull=False).exclude(pastor__isnull=False)
     if pesquisa: 
-        membros=Membro.objects.all().filter(nome__icontains=pesquisa)
+        membros=Membro.objects.all().filter(nome__icontains=pesquisa).exclude(lider__isnull=False).exclude(pastor__isnull=False)
     return render(request, 'pessoas/listarMembro.html', {"membros": membros})
 
 @login_required(login_url='login')
