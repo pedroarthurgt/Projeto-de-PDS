@@ -51,3 +51,8 @@ class Celula(models.Model):
         novaCelula = deepcopy(self)
         novaCelula['numero']+=1
         novaCelula.save()
+
+class Congregacao(models.Model):
+    nome = models.CharField(max_length=40)
+    endereco = models.CharField(max_length=100, blank=True, null=True)
+    pastor = models.ForeignKey('pessoas.Pastor', on_delete=models.SET_NULL, related_name='celulas_lideradas', null=True)

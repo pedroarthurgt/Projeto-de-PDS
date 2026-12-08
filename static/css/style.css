@@ -227,3 +227,21 @@ label {
     font-weight: 400;
     font-size: 15px;
 }
+
+/* dashboard */
+.conteudo-dashboard{
+    max-width: 750px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.h1-dashboard{
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.conteudo-dashboard h5{
+    text-align: justify ;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
