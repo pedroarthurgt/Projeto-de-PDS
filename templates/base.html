@@ -37,9 +37,12 @@
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
                         <li><a class="dropdown-item" href="#">Listar Células</a></li>
-                        <li><a class="dropdown-item" href="{% url 'cadastroC' %}">Cadastrar células</a></li>
+                        {% if not verificarLider %}
+                            <li><a class="dropdown-item" href="{% url 'cadastroC' %}">Cadastrar células</a></li>
+                        {% endif %}
                     </ul>
                 </li>
+                {% if not verificarLider %}
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown3" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Líderes/Pastores
@@ -49,6 +52,7 @@
                         <li><a class="dropdown-item" href="{% url 'cadastroLP' %}">Cadastrar Pastores/Líderes</a></li>
                     </ul>
                 </li>
+                {% endif %}
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'logout' %}">Sair</a>
                 </li>
