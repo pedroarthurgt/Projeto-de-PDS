@@ -12,6 +12,7 @@ function setRequired(el, req) {
     }
 }
 
+
 function checkMarcar() {
     if (document.getElementById("novaCelula").checked) {
         divCelula.style.display="none";
@@ -25,3 +26,9 @@ function checkMarcar() {
         setRequired(inputNome, false);
     }
 }
+
+
+divCelula.style.display="block";
+divNome.style.display="none";
+setRequired(selectCelula, true);
+setRequired(inputNome, false);

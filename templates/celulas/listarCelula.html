@@ -13,9 +13,9 @@
     <div class="conjunto-cards">
         {% for celula in celulas %}
             <div class="card" style="width: 18rem;">
-                <div class="card-header"><b>Nome da célula:</b> <br> {{celula.nome}}</div>
+                <div class="card-header"><b>Nome da célula:</b> <br> {{celula.nome}} {{celula.numero}}</div>
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item"><b>Líder da céula:</b> <br> {{celula.lider}}</li>
+                    <li class="list-group-item"><b>Líder da céula:</b> <br> {{celula.lider.nome}}</li>
                     <li class="list-group-item"><b>Endereço:</b> <br> {{celula.endereco}}</li>
                 </ul>
                 <div class="botoes-remover-editar">

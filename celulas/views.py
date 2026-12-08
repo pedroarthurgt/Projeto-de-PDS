@@ -10,20 +10,21 @@ def cadastroCelula(request):
     lideres = Lider.objects.all()
 
     if request.method == 'POST':
-        if request.POST.get("novaCelula") in "True":
+        if bool(request.POST.get("novaCelula") == "True"):
             nome=request.POST.get("nome")
             endereco=request.POST.get("endereco")
             liderId=request.POST.get("lider")
-            liderId=Lider.objects.filter(nomeUsuario__icontains=liderId).first().id
-            novaCelula=Celula(nome, 1, liderId, endereco)
+            liderId=Lider.objects.filter(nomeUsuario__icontains=liderId).first()
+            novaCelula=Celula(nome=nome, numero=1, lider=liderId, endereco=endereco)
+            novaCelula.save()
         else:
             celulaId=request.POST.get("celula")
             liderId=request.POST.get("lider")
             endereco=request.POST.get("endereco")
             celulaUltima = Celula.objects.filter(id__icontains=celulaId).first()
-            liderId = lideres.filter(nomeUsuario__icontains=liderId).first().id
-            novaCelula=Celula(celulaUltima.nome, celulaUltima.numero+1, liderId, endereco)
-            novaCelula.adicionarCelula()
+            liderId = lideres.filter(nomeUsuario__icontains=liderId).first()
+            novaCelula=Celula(nome=celulaUltima.nome, numero=celulaUltima.numero+1, lider=liderId, endereco=endereco)
+            novaCelula.save()
 
     return render(request, 'celulas/cadastroCelula.html', {"celulas" : celulas, "lideres" : lideres})
 
