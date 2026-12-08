@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Celula
 from django.contrib.auth.decorators import login_required
 
@@ -37,32 +37,27 @@ def listarCelula(request):
         celulas=Celula.objects.all().filter(nome__icontains=pesquisa)
     return render(request, 'celulas/listarCelula.html', {"celulas": celulas})
 
-'''@login_required(login_url='login')
-def removerMembro(request):
+@login_required(login_url='login')
+def removerCelula(request):
     if (request.method == "GET"):
-        membro_id=request.GET.get("membro")
-        membro=get_object_or_404(Membro, id=membro_id)
-        membro.delete()
-    return redirect('listarM')
+        celula_id=request.GET.get("celula")
+        celula=get_object_or_404(Celula, id=celula_id)
+        celula.delete()
+    return redirect('listarC')
 
 @login_required(login_url='login')
-def atualizarMembro(request):
+def atualizarCelula(request):
     celulas = Celula.objects.order_by("nome", "numero")
     if request.method == "POST":
-        nomeP = request.POST.get("nomeP")
-        dataNascimentoP = request.POST.get("dataNascimentoP")
-        dictMembro = {
+        nomeC = request.POST.get("nomeC")
+        numeroC = request.POST.get("numeroC")
+        dictCelula = {
             "nome": request.POST.get("nome"),
-            "dataNascimento": request.POST.get("dataNascimento"),
-            "batizado": True if request.POST.get("batizado") == "sim" else False,
-            "conversao": request.POST.get("conversao"),
-            "congregacao": request.POST.get("congregacao"),
-            "celula": Celula.objects.filter(nome__icontains=request.POST.get("celula")).first(),
-            "dataCelula": request.POST.get("dataCelula"),
+            "numero": request.POST.get("numero"),
             "endereco": request.POST.get("endereco"),
-            "numero": request.POST.get("numero")
+            "lider": request.POST.get("lider"),
         }
-        dictMembro = {k: v for k, v in dictMembro.items() if v!=""}
-    Membro.objects.filter(nome__icontains=nomeP, dataNascimento__icontains=dataNascimentoP).update(**dictMembro)
+        dictCelula = {k: v for k, v in dictCelula.items() if v!=""}
+    Celula.objects.filter(nome__icontains=nomeC, numeroC__icontains=numeroC).update(**dictCelula)
 
-    return render(request, 'pessoas/cadastroPessoa.html', {"celulas" : celulas})'''
+    return render(request, 'celulas/cadastroCelula.html', {"celulas" : celulas})

@@ -20,7 +20,7 @@
                 </ul>
                 <div class="botoes-remover-editar">
                     <a href="#" class="btn btn-primary">Editar</a>
-                    <a href="#" class="btn btn-primary">Remover</a>
+                    <a href="{% url 'removerC' %}?celula={{celula.id}}" class="btn btn-primary">Remover</a>
                 </div>
             </div>
         {% endfor %}
