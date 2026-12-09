@@ -73,7 +73,7 @@ def cadastroLP(request):
         congregacao = request.POST.get("congregacao")
         celula = request.POST.get("celula")
         dataCelula=limparData(request.POST.get("dataCelula")) or None
-        endereco = request.POST.get("endereco") or None
+        endereco = request.POST.get("endereco")
         numero = request.POST.get("numero") or None
         nomeUsuario=request.POST.get("nomeUsuario")
         senha=request.POST.get("senha")
@@ -178,7 +178,7 @@ def listarMembros(request):
 @login_required(login_url='login')
 def listarLP(request):
     pesquisa=""
-    if request.method=="post":
+    if request.method=="POST":
         pesquisa=request.POST.get("pesquisa", "").strip()
     lideres=Lider.objects.all()
     pastores=Pastor.objects.all()
