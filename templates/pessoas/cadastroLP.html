@@ -44,7 +44,7 @@
                 <select id="celula" name="celula">
                         <option value="">Sem célula</option>
                     {% for celula in celulas %}
-                        <option value="{{ celula.pk }}">{{ celula.nome }}</option>
+                        <option value="{{ celula.pk }}">{{ celula.nome }} {{celula.numero}}</option>
                     {% endfor %}
                 </select>
             </div>
