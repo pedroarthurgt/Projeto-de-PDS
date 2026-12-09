@@ -178,7 +178,7 @@ def listarMembros(request):
 @login_required(login_url='login')
 def listarLP(request):
     pesquisa=""
-    if request.method=="post":
+    if request.method=="POST":
         pesquisa=request.POST.get("pesquisa", "").strip()
     lideres=Lider.objects.all()
     pastores=Pastor.objects.all()
